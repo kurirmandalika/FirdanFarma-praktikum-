@@ -26,6 +26,7 @@ namespace ApotekFirdanFarma.UI
         public SalePanel(AppUser user)
         {
             _user = user;
+            Name = "SalePanel";
             Dock = DockStyle.Fill;
             BackColor = Ui.Background;
 
@@ -46,6 +47,7 @@ namespace ApotekFirdanFarma.UI
                 }
             };
             var totalTitle = new Label { Text = "TOTAL BELANJA:", Font = new Font("Segoe UI Semibold", 10F), ForeColor = Color.FromArgb(100, 116, 139), Location = new Point(16, 22), AutoSize = true };
+            _grandTotalDisplay.Name = "LblSaleGrandTotal";
             _grandTotalDisplay.Text = "Rp 0";
             _grandTotalDisplay.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             _grandTotalDisplay.ForeColor = Ui.Accent;
@@ -58,6 +60,7 @@ namespace ApotekFirdanFarma.UI
             var gridContainer = new Panel { Dock = DockStyle.Fill, Padding = new Padding(0, 16, 0, 0) };
             leftPanel.Controls.Add(gridContainer);
             gridContainer.BringToFront();
+            _cart.Name = "GridSaleCart";
             gridContainer.Controls.Add(_cart);
 
             // Right panel (Search + Controls)
@@ -75,12 +78,14 @@ namespace ApotekFirdanFarma.UI
             searchLabel.Location = new Point(18, y); rightPanel.Controls.Add(searchLabel);
             y += 24;
 
+            _searchBox.Name = "TxtSaleSearch";
             _searchBox.Location = new Point(18, y); _searchBox.Width = 284;
             _searchBox.Font = new Font("Segoe UI", 10F);
             _searchBox.TextChanged += (s, e) => SearchObat();
             rightPanel.Controls.Add(_searchBox);
             y += 32;
 
+            _medicineList.Name = "LstSaleMedicines";
             _medicineList.Location = new Point(18, y); _medicineList.Width = 284; _medicineList.Height = 110;
             _medicineList.Font = new Font("Segoe UI", 9.5F);
             _medicineList.SelectedIndexChanged += (s, e) => UpdateSelectedObatInfo();
@@ -88,6 +93,7 @@ namespace ApotekFirdanFarma.UI
             y += 120;
 
             var infoGroup = new GroupBox { Text = "Detail Obat", Location = new Point(18, y), Width = 284, Height = 120, Font = new Font("Segoe UI Semibold", 8.5F) };
+            _selectedObatLabel.Name = "LblSaleSelectedMedicine";
             _selectedObatLabel.Font = new Font("Segoe UI", 9F);
             _selectedObatLabel.Location = new Point(12, 18);
             _selectedObatLabel.AutoSize = true;
@@ -99,18 +105,21 @@ namespace ApotekFirdanFarma.UI
             qtyLabel.Location = new Point(18, y); rightPanel.Controls.Add(qtyLabel);
             y += 24;
 
+            _qty.Name = "NumSaleQty";
             _qty.Location = new Point(18, y); _qty.Width = 80;
             _qty.Font = new Font("Segoe UI", 10F);
             _qty.Minimum = 1; _qty.Maximum = 100000;
             rightPanel.Controls.Add(_qty);
 
             var addBtn = Ui.Button("Tambah ke Keranjang", 195, Ui.Accent);
+            addBtn.Name = "BtnSaleAddToCart";
             addBtn.Location = new Point(107, y - 2);
             addBtn.Click += (s, e) => AddItem();
             rightPanel.Controls.Add(addBtn);
             y += 38;
 
             var removeBtn = Ui.Button("Hapus Item Terpilih", 284, Ui.Danger);
+            removeBtn.Name = "BtnSaleRemoveItem";
             removeBtn.Location = new Point(18, y);
             removeBtn.Click += (s, e) => RemoveItem();
             rightPanel.Controls.Add(removeBtn);
@@ -120,12 +129,14 @@ namespace ApotekFirdanFarma.UI
             noteLabel.Location = new Point(18, y); rightPanel.Controls.Add(noteLabel);
             y += 24;
 
+            _note.Name = "TxtSaleNote";
             _note.Location = new Point(18, y); _note.Width = 284;
             _note.Font = new Font("Segoe UI", 10F);
             rightPanel.Controls.Add(_note);
             y += 40;
 
             _save = Ui.Button("Bayar / Checkout (F5)", 284, Ui.Success);
+            _save.Name = "BtnSaleCheckout";
             _save.Height = 42;
             _save.Font = new Font("Segoe UI Semibold", 10.5F);
             _save.Location = new Point(18, y);
@@ -349,6 +360,7 @@ namespace ApotekFirdanFarma.UI
         public CheckoutDialog(double subtotal)
         {
             _subtotal = subtotal;
+            Name = "CheckoutDialog";
             Text = "Checkout Transaksi";
             StartPosition = FormStartPosition.CenterParent;
             Size = new Size(540, 480);
@@ -362,8 +374,9 @@ namespace ApotekFirdanFarma.UI
             table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 180));
             table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
 
-            Add(table, "Subtotal", new Label { Text = Ui.Rp(subtotal), Font = new Font("Segoe UI", 12F, FontStyle.Bold), AutoSize = true, ForeColor = Color.FromArgb(71, 85, 105) });
+            Add(table, "Subtotal", new Label { Name = "LblCheckoutSubtotal", Text = Ui.Rp(subtotal), Font = new Font("Segoe UI", 12F, FontStyle.Bold), AutoSize = true, ForeColor = Color.FromArgb(71, 85, 105) });
 
+            _discount.Name = "NumCheckoutDiscount";
             _discount.Maximum = (decimal)subtotal;
             _discount.DecimalPlaces = 0;
             _discount.ThousandsSeparator = true;
@@ -373,11 +386,13 @@ namespace ApotekFirdanFarma.UI
             _discount.KeyUp += (s, e) => UpdateTotals();
             Add(table, "Diskon (Rp)", _discount);
 
+            _grandTotalLabel.Name = "LblCheckoutGrandTotal";
             _grandTotalLabel.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             _grandTotalLabel.ForeColor = Ui.Accent;
             _grandTotalLabel.AutoSize = true;
             Add(table, "Total Akhir", _grandTotalLabel);
 
+            _payment.Name = "CmbCheckoutPaymentMethod";
             _payment.DropDownStyle = ComboBoxStyle.DropDownList;
             _payment.Items.AddRange(new object[] { "TUNAI", "QRIS" });
             _payment.SelectedIndex = 0;
@@ -395,6 +410,7 @@ namespace ApotekFirdanFarma.UI
             };
             Add(table, "Metode Pembayaran", _payment);
 
+            _cashPaid.Name = "NumCheckoutCashPaid";
             _cashPaid.Maximum = 1000000000;
             _cashPaid.DecimalPlaces = 0;
             _cashPaid.ThousandsSeparator = true;
@@ -404,6 +420,7 @@ namespace ApotekFirdanFarma.UI
             _cashPaid.KeyUp += (s, e) => UpdateTotals();
             Add(table, "Uang Bayar (Rp)", _cashPaid);
 
+            _changeLabel.Name = "LblCheckoutChange";
             _changeLabel.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
             _changeLabel.ForeColor = Ui.Success;
             _changeLabel.AutoSize = true;
@@ -411,8 +428,10 @@ namespace ApotekFirdanFarma.UI
 
             var btnPanel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft, Padding = new Padding(0, 16, 0, 0) };
             var ok = Ui.Button("Simpan Transaksi", 160, Ui.Success);
+            ok.Name = "BtnCheckoutSave";
             ok.DialogResult = DialogResult.OK;
             var cancel = Ui.Button("Batal", 100);
+            cancel.Name = "BtnCheckoutCancel";
             cancel.DialogResult = DialogResult.Cancel;
             btnPanel.Controls.Add(ok);
             btnPanel.Controls.Add(cancel);

@@ -6,8 +6,10 @@ packages/
 *.user
 *.suo
 *.db
+!ApotekFirdanFarma.UITests/TestData/clean_firdan_farma.db
 *.db-shm
 *.db-wal
+ApotekFirdanFarma.UITests/TestRunData/
 *.sqlite
 *.sqlite3
 Backup/
@@ -18,3 +20,4 @@ TestResults/
 coverage/
 *.coverage
 *.cobertura.xml
+~$*

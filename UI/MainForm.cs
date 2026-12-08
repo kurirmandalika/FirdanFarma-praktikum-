@@ -25,6 +25,7 @@ namespace ApotekFirdanFarma.UI
         public MainForm(AppUser user)
         {
             _user = user;
+            Name = "MainForm";
             Text = "Firdan Farma - Apotek Offline";
             WindowState = FormWindowState.Maximized;
             MinimumSize = new Size(1120, 720);
@@ -49,13 +50,13 @@ namespace ApotekFirdanFarma.UI
             if (_user.IsSuperAdmin) AddMenu(sidebar, "Backup", delegate { ShowPage("Backup", new ToolsPanel(_user)); }, ref y);
             AddMenu(sidebar, "Ganti Pengguna", RequestReloginAndClose, ref y);
 
-            var who = new Label { Text = user.DisplayName + "\n" + user.Role, ForeColor = Color.FromArgb(148, 163, 184), Font = new Font("Segoe UI Semibold", 8.5F), AutoSize = true, Location = new Point(24, ClientSize.Height - 85), Anchor = AnchorStyles.Left | AnchorStyles.Bottom };
+            var who = new Label { Name = "LblCurrentUser", Text = user.DisplayName + "\n" + user.Role, ForeColor = Color.FromArgb(148, 163, 184), Font = new Font("Segoe UI Semibold", 8.5F), AutoSize = true, Location = new Point(24, ClientSize.Height - 85), Anchor = AnchorStyles.Left | AnchorStyles.Bottom };
             sidebar.Controls.Add(who);
             Controls.Add(sidebar);
 
             var top = new Panel { Dock = DockStyle.Top, Height = 96, BackColor = Color.White };
-            _pageTitle.Font = new Font("Segoe UI", 16, FontStyle.Bold); _pageTitle.ForeColor = Color.FromArgb(15, 23, 42); _pageTitle.AutoSize = true; _pageTitle.Location = new Point(24, 18);
-            _period.Font = new Font("Segoe UI", 9F); _period.AutoSize = true; _period.ForeColor = Color.FromArgb(100, 116, 139);
+            _pageTitle.Name = "LblPageTitle"; _pageTitle.Font = new Font("Segoe UI", 16, FontStyle.Bold); _pageTitle.ForeColor = Color.FromArgb(15, 23, 42); _pageTitle.AutoSize = true; _pageTitle.Location = new Point(24, 18);
+            _period.Name = "LblReportPeriod"; _period.Font = new Font("Segoe UI", 9F); _period.AutoSize = true; _period.ForeColor = Color.FromArgb(100, 116, 139);
             _startupClock.Font = new Font("Segoe UI", 9F); _startupClock.AutoSize = true; _startupClock.ForeColor = Color.FromArgb(71, 85, 105);
             _liveClock.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold); _liveClock.AutoSize = true; _liveClock.ForeColor = Color.FromArgb(15, 23, 42);
             _clockWarning.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold); _clockWarning.AutoSize = true; _clockWarning.ForeColor = Color.FromArgb(185, 28, 28); _clockWarning.Visible = false;
@@ -77,7 +78,7 @@ namespace ApotekFirdanFarma.UI
             top.Controls.Add(_pageTitle);
             Controls.Add(top);
 
-            _content.Dock = DockStyle.Fill; _content.BackColor = Ui.Background; _content.Padding = new Padding(18); Controls.Add(_content); _content.BringToFront();
+            _content.Name = "PnlMainContent"; _content.Dock = DockStyle.Fill; _content.BackColor = Ui.Background; _content.Padding = new Padding(18); Controls.Add(_content); _content.BringToFront();
             FormClosing += MainForm_FormClosing;
             _clockTimer.Interval = 1000;
             _clockTimer.Tick += delegate { RefreshClockHeader(); };
@@ -125,6 +126,7 @@ namespace ApotekFirdanFarma.UI
         {
             var b = new Button
             {
+                Name = "BtnMenu" + text.Replace(" ", ""),
                 Text = text,
                 FlatStyle = FlatStyle.Flat,
                 ForeColor = Color.White,

@@ -17,10 +17,13 @@ namespace ApotekFirdanFarma.UI
 
         public MedicinePanel(AppUser user)
         {
-            _user = user; Dock = DockStyle.Fill; BackColor = Ui.Background;
+            _user = user; Name = "MedicinePanel"; Dock = DockStyle.Fill; BackColor = Ui.Background;
 
             var top = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 48, BackColor = Color.White, Padding = new Padding(6) };
+            _search.Name = "TxtMedicineSearch";
             _search.Font = new Font("Segoe UI", 9.5F);
+            _grid.Name = "GridMedicines";
+            _inactive.Name = "ChkMedicineShowInactive";
             _inactive.Font = new Font("Segoe UI", 9F);
             _inactive.ForeColor = Color.FromArgb(71, 85, 105);
 
@@ -29,6 +32,7 @@ namespace ApotekFirdanFarma.UI
             if (_user.CanPurchaseEffective)
             {
                 var stockIn = Ui.Button("Stok Masuk", 0, Ui.Success);
+                stockIn.Name = "BtnMedicineStockIn";
                 top.Controls.Add(stockIn);
                 stockIn.Click += delegate
                 {
@@ -42,8 +46,8 @@ namespace ApotekFirdanFarma.UI
 
             if (_user.IsSuperAdmin)
             {
-                var edit = Ui.Button("Ubah");
-                var toggle = Ui.Button("Aktif / Nonaktif", 0, Ui.Danger);
+                var edit = Ui.Button("Ubah"); edit.Name = "BtnMedicineEdit";
+                var toggle = Ui.Button("Aktif / Nonaktif", 0, Ui.Danger); toggle.Name = "BtnMedicineToggleActive";
                 top.Controls.Add(edit); top.Controls.Add(toggle); top.Controls.Add(_inactive);
 
                 edit.Click += delegate { if (_grid.CurrentRow == null) return; using (var f = new MedicineDialog(_user, _grid.CurrentRow)) if (f.ShowDialog() == DialogResult.OK) Reload(); };
@@ -61,7 +65,7 @@ namespace ApotekFirdanFarma.UI
                 };
             }
 
-            var batches = Ui.Button("Lihat Batch"); top.Controls.Add(batches);
+            var batches = Ui.Button("Lihat Batch"); batches.Name = "BtnMedicineViewBatches"; top.Controls.Add(batches);
             batches.Click += delegate { ShowBatches(); };
 
             _search.TextChanged += delegate { Reload(); }; _inactive.CheckedChanged += delegate { Reload(); };
@@ -110,6 +114,7 @@ namespace ApotekFirdanFarma.UI
     {
         public StockInForm(AppUser user)
         {
+            Name = "StockInForm";
             Text = "Stok Masuk / Faktur Masuk";
             StartPosition = FormStartPosition.CenterParent;
             ClientSize = new Size(1180, 700);

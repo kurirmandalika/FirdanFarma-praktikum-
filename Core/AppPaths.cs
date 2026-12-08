@@ -9,7 +9,10 @@ namespace ApotekFirdanFarma.Core
         {
             get
             {
-                var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FirdanFarma");
+                var overrideDir = Environment.GetEnvironmentVariable("FIRDAN_FARMA_DATA_DIR");
+                var dir = !string.IsNullOrWhiteSpace(overrideDir)
+                    ? overrideDir.Trim()
+                    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FirdanFarma");
                 Directory.CreateDirectory(dir);
                 return dir;
             }

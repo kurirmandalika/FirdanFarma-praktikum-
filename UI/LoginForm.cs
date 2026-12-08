@@ -14,16 +14,18 @@ namespace ApotekFirdanFarma.UI
 
         public LoginForm()
         {
+            Name = "LoginForm";
             Text = "Firdan Farma - Login"; StartPosition = FormStartPosition.CenterScreen; ClientSize = new Size(430, 360); FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false;
-            var title = new Label { Text="FIRDAN FARMA", Font=new Font("Segoe UI",22,FontStyle.Bold), AutoSize=true, Location=new Point(100,30) };
-            var sub = new Label { Text="Sistem Apotek Offline", AutoSize=true, ForeColor=Color.DimGray, Location=new Point(145,75) };
+            var title = new Label { Name = "LblLoginTitle", Text="FIRDAN FARMA", Font=new Font("Segoe UI",22,FontStyle.Bold), AutoSize=true, Location=new Point(100,30) };
+            var sub = new Label { Name = "LblLoginSubtitle", Text="Sistem Apotek Offline", AutoSize=true, ForeColor=Color.DimGray, Location=new Point(145,75) };
             Controls.Add(title); Controls.Add(sub);
-            Controls.Add(new Label { Text="Username", Location=new Point(65,115), AutoSize=true }); _user.Location=new Point(65,135); _user.Width=300; Controls.Add(_user);
-            Controls.Add(new Label { Text="Password", Location=new Point(65,170), AutoSize=true }); _pass.Location=new Point(65,190); _pass.Width=300; _pass.UseSystemPasswordChar=true; Controls.Add(_pass);
-            var btn = new Button { Text="MASUK", Location=new Point(65,235), Width=300, Height=38 }; btn.Click += Login; Controls.Add(btn); AcceptButton=btn;
+            Controls.Add(new Label { Text="Username", Location=new Point(65,115), AutoSize=true }); _user.Name = "TxtLoginUsername"; _user.Location=new Point(65,135); _user.Width=300; Controls.Add(_user);
+            Controls.Add(new Label { Text="Password", Location=new Point(65,170), AutoSize=true }); _pass.Name = "TxtLoginPassword"; _pass.Location=new Point(65,190); _pass.Width=300; _pass.UseSystemPasswordChar=true; Controls.Add(_pass);
+            var btn = new Button { Name = "BtnLoginSubmit", Text="MASUK", Location=new Point(65,235), Width=300, Height=38 }; btn.Click += Login; Controls.Add(btn); AcceptButton=btn;
 
             var linkReset = new LinkLabel
             {
+                Name = "LnkResetPassword",
                 Text = "Lupa / Reset Password?",
                 AutoSize = true,
                 Location = new Point(142, 290),

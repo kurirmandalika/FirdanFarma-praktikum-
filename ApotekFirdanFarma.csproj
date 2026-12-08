@@ -27,6 +27,9 @@
     <Compile Remove="ApotekFirdanFarma.Tests\**" />
     <EmbeddedResource Remove="ApotekFirdanFarma.Tests\**" />
     <None Remove="ApotekFirdanFarma.Tests\**" />
+    <Compile Remove="ApotekFirdanFarma.UITests\**" />
+    <EmbeddedResource Remove="ApotekFirdanFarma.UITests\**" />
+    <None Remove="ApotekFirdanFarma.UITests\**" />
     <InternalsVisibleTo Include="ApotekFirdanFarma.Tests" />
     <!-- Dibutuhkan Moq (Castle DynamicProxy) agar bisa membuat mock untuk interface internal -->
     <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />

@@ -50,15 +50,18 @@ namespace ApotekFirdanFarma.UI
 
         public PurchasePanel(AppUser user, long? purchaseId = null)
         {
-            _user = user; _purchaseId = purchaseId; Dock = DockStyle.Fill;
+            _user = user; _purchaseId = purchaseId; Name = "PurchasePanel"; Dock = DockStyle.Fill;
             BackColor = Ui.Background;
 
+            _chooser.Name = "PnlPurchaseChooser";
             _chooser.Dock = DockStyle.Top; _chooser.Height = 118; _chooser.BackColor = Color.White;
             var chooseHint = new Label { Text = "Pilih cara memasukkan stok baru", AutoSize = true, Location = new Point(18, 16), Font = new Font("Segoe UI Semibold", 10F), ForeColor = Color.FromArgb(71, 85, 105) };
-            var single = Ui.Button("Tunggal", 170, Ui.Accent); var batch = Ui.Button("Batch (Faktur)", 190, Ui.Success);
+            var single = Ui.Button("Tunggal", 170, Ui.Accent); single.Name = "BtnPurchaseModeSingle";
+            var batch = Ui.Button("Batch (Faktur)", 190, Ui.Success); batch.Name = "BtnPurchaseModeBatch";
             single.Location = new Point(18, 54); batch.Location = new Point(204, 54);
             _chooser.Controls.Add(chooseHint); _chooser.Controls.Add(single); _chooser.Controls.Add(batch);
 
+            _entry.Name = "PnlPurchaseEntry";
             _entry.Dock = DockStyle.Fill; _entry.BackColor = Ui.Background; _entry.Visible = false;
             var mainLayout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Padding = new Padding(0) };
             mainLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 70));
@@ -75,11 +78,13 @@ namespace ApotekFirdanFarma.UI
                     e.Graphics.DrawRectangle(pen, 0, 0, totalPanel.Width - 1, totalPanel.Height - 1);
             };
             var totalTitle = new Label { Text = "TOTAL FAKTUR:", Font = new Font("Segoe UI Semibold", 10F), ForeColor = Color.FromArgb(100, 116, 139), Location = new Point(16, 16), AutoSize = true };
+            _total.Name = "LblPurchaseTotal";
             _total.Text = "Rp 0";
             _total.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             _total.ForeColor = Ui.Accent;
             _total.AutoSize = true;
             _total.Location = new Point(160, 8);
+            _finalPrice.Name = "LblPurchaseFinalPrice";
             _finalPrice.AutoSize = true;
             _finalPrice.Location = new Point(18, 52);
             _finalPrice.Font = new Font("Segoe UI Semibold", 8.8F);
@@ -88,6 +93,7 @@ namespace ApotekFirdanFarma.UI
             leftPanel.Controls.Add(totalPanel);
 
             var gridContainer = new Panel { Dock = DockStyle.Fill, Padding = new Padding(0, 16, 0, 0) };
+            _grid.Name = "GridPurchaseLines";
             gridContainer.Controls.Add(_grid); _grid.BringToFront();
             leftPanel.Controls.Add(gridContainer); gridContainer.BringToFront();
 
@@ -107,52 +113,57 @@ namespace ApotekFirdanFarma.UI
             actionPanel.BringToFront();
 
             _sourceLabel.Text = "Supplier / PBF"; _sourceLabel.Location = new Point(18, 12); _sourceLabel.AutoSize = true; _sourceLabel.Font = new Font("Segoe UI Semibold", 9F);
+            _supplier.Name = "CmbPurchaseSupplier";
             _supplier.Location = new Point(18, 34); _supplier.Width = 306; _supplier.DropDownStyle = ComboBoxStyle.DropDown; _supplier.AutoCompleteMode = AutoCompleteMode.SuggestAppend; _supplier.AutoCompleteSource = AutoCompleteSource.ListItems;
             var suppliers = MasterService.Suppliers(false); _supplier.DataSource = suppliers; _supplier.DisplayMember = "Nama"; _supplier.ValueMember = "id";
             _invoiceLabel.Text = "No. Faktur"; _invoiceLabel.Location = new Point(18, 68); _invoiceLabel.AutoSize = true; _invoiceLabel.Font = new Font("Segoe UI Semibold", 9F);
+            _invoice.Name = "TxtPurchaseInvoice";
             _invoice.Location = new Point(18, 90); _invoice.Width = 306;
             inputPanel.Controls.Add(_sourceLabel); inputPanel.Controls.Add(_supplier); inputPanel.Controls.Add(_invoiceLabel); inputPanel.Controls.Add(_invoice);
 
             var y = 124;
             var searchLabel = Ui.Label("Cari Obat (F1)", 0, 9.5F, FontStyle.Bold); searchLabel.Location = new Point(18, y); inputPanel.Controls.Add(searchLabel); y += 22;
+            _medicineSearch.Name = "TxtPurchaseMedicineSearch";
             _medicineSearch.Location = new Point(18, y); _medicineSearch.Width = 306; _medicineSearch.Font = new Font("Segoe UI", 10F); inputPanel.Controls.Add(_medicineSearch); y += 34;
+            _medicineResults.Name = "LstPurchaseMedicineResults";
             _medicineResults.Location = new Point(18, y); _medicineResults.Width = 306; _medicineResults.Height = 92; _medicineResults.Font = new Font("Segoe UI", 9.5F); inputPanel.Controls.Add(_medicineResults); y += 102;
 
             var infoGroup = new GroupBox { Text = "Detail Obat", Location = new Point(18, y), Width = 306, Height = 92, Font = new Font("Segoe UI Semibold", 8.5F) };
+            _selectedMedicineInfo.Name = "LblPurchaseSelectedMedicineInfo";
             _selectedMedicineInfo.Location = new Point(12, 20); _selectedMedicineInfo.Width = 278; _selectedMedicineInfo.Height = 62; _selectedMedicineInfo.Font = new Font("Segoe UI", 8.8F); _selectedMedicineInfo.ForeColor = Color.FromArgb(51, 65, 85);
             infoGroup.Controls.Add(_selectedMedicineInfo); inputPanel.Controls.Add(infoGroup); y += 102;
 
-            _unit.Location = new Point(18, y + 24); _unit.Width = 74;
-            _qty.Location = new Point(102, y + 24); _qty.Width = 72; _qty.Minimum = 1; _qty.Maximum = 100000; _qty.Value = 1;
-            _invoicePrice.Location = new Point(184, y + 24); PrepareMoney(_invoicePrice, 140);
+            _unit.Name = "TxtPurchaseUnit"; _unit.Location = new Point(18, y + 24); _unit.Width = 74;
+            _qty.Name = "NumPurchaseQty"; _qty.Location = new Point(102, y + 24); _qty.Width = 72; _qty.Minimum = 1; _qty.Maximum = 100000; _qty.Value = 1;
+            _invoicePrice.Name = "NumPurchaseInvoicePrice"; _invoicePrice.Location = new Point(184, y + 24); PrepareMoney(_invoicePrice, 140);
             var unitLabel = Ui.Label("Satuan", 0, 9F, FontStyle.Bold); unitLabel.Location = new Point(18, y);
             var qtyLabel = Ui.Label("Qty", 0, 9F, FontStyle.Bold); qtyLabel.Location = new Point(102, y);
             var hbLabel = Ui.Label("Harga Faktur", 0, 9F, FontStyle.Bold); hbLabel.Location = new Point(184, y);
             inputPanel.Controls.Add(unitLabel); inputPanel.Controls.Add(qtyLabel); inputPanel.Controls.Add(hbLabel); inputPanel.Controls.Add(_unit); inputPanel.Controls.Add(_qty); inputPanel.Controls.Add(_invoicePrice); y += 56;
 
             var discLabel = Ui.Label("Diskon / satuan", 0, 9F, FontStyle.Bold); discLabel.Location = new Point(18, y);
-            _discount.Location = new Point(18, y + 24); PrepareMoney(_discount, 140);
-            _autoSale.Text = "HJ auto +20%"; _autoSale.AutoSize = true; _autoSale.Checked = true; _autoSale.Location = new Point(172, y + 24);
+            _discount.Name = "NumPurchaseDiscount"; _discount.Location = new Point(18, y + 24); PrepareMoney(_discount, 140);
+            _autoSale.Name = "ChkPurchaseAutoSale"; _autoSale.Text = "HJ auto +20%"; _autoSale.AutoSize = true; _autoSale.Checked = true; _autoSale.Location = new Point(172, y + 24);
             inputPanel.Controls.Add(discLabel); inputPanel.Controls.Add(_discount); inputPanel.Controls.Add(_autoSale); y += 56;
 
             var saleLabel = Ui.Label("Harga Jual", 0, 9F, FontStyle.Bold); saleLabel.Location = new Point(18, y);
-            _salePrice.Location = new Point(18, y + 24); PrepareMoney(_salePrice, 140); _salePrice.Enabled = false;
-            _ppn.Text = "PPN 11% di akhir faktur"; _ppn.AutoSize = true; _ppn.Location = new Point(172, y + 26);
+            _salePrice.Name = "NumPurchaseSalePrice"; _salePrice.Location = new Point(18, y + 24); PrepareMoney(_salePrice, 140); _salePrice.Enabled = false;
+            _ppn.Name = "ChkPurchasePpn"; _ppn.Text = "PPN 11% di akhir faktur"; _ppn.AutoSize = true; _ppn.Location = new Point(172, y + 26);
             inputPanel.Controls.Add(saleLabel); inputPanel.Controls.Add(_salePrice); inputPanel.Controls.Add(_ppn); y += 56;
 
             var batchLabel = Ui.Label("No. Batch", 0, 9F, FontStyle.Bold); batchLabel.Location = new Point(18, y);
-            _batch.Location = new Point(18, y + 24); _batch.Width = 140;
-            _hasExpiry.Text = "Ada expired"; _hasExpiry.AutoSize = true; _hasExpiry.Location = new Point(172, y + 26);
-            _expiry.Location = new Point(172, y + 50); _expiry.Width = 120; _expiry.Format = DateTimePickerFormat.Short; _expiry.MinDate = DateTime.Today; _expiry.Value = DateTime.Today; _expiry.Enabled = false;
+            _batch.Name = "TxtPurchaseBatch"; _batch.Location = new Point(18, y + 24); _batch.Width = 140;
+            _hasExpiry.Name = "ChkPurchaseHasExpiry"; _hasExpiry.Text = "Ada expired"; _hasExpiry.AutoSize = true; _hasExpiry.Location = new Point(172, y + 26);
+            _expiry.Name = "DtpPurchaseExpiry"; _expiry.Location = new Point(172, y + 50); _expiry.Width = 120; _expiry.Format = DateTimePickerFormat.Short; _expiry.MinDate = DateTime.Today; _expiry.Value = DateTime.Today; _expiry.Enabled = false;
             inputPanel.Controls.Add(batchLabel); inputPanel.Controls.Add(_batch); inputPanel.Controls.Add(_hasExpiry); inputPanel.Controls.Add(_expiry); y += 86;
 
             var noteLabel = Ui.Label("Catatan Faktur", 0, 9.5F, FontStyle.Bold); noteLabel.Location = new Point(18, y); inputPanel.Controls.Add(noteLabel); y += 24;
-            _note.Location = new Point(18, y); _note.Width = 306; inputPanel.Controls.Add(_note); y += 48;
+            _note.Name = "TxtPurchaseNote"; _note.Location = new Point(18, y); _note.Width = 306; inputPanel.Controls.Add(_note); y += 48;
 
-            var add = Ui.Button("Tambah ke Faktur", 306, Ui.Accent); add.Height = 36; add.Margin = new Padding(0, 0, 0, 6); actionPanel.Controls.Add(add);
-            var remove = Ui.Button("Hapus Item Terpilih", 306, Ui.Danger); remove.Height = 34; remove.Margin = new Padding(0, 0, 0, 8); actionPanel.Controls.Add(remove);
-            _saveButton = Ui.Button(_purchaseId.HasValue ? "Simpan Perubahan" : "Simpan Stok Masuk", 306, Ui.Success); _saveButton.Height = 40; _saveButton.Margin = new Padding(0, 0, 0, 4); actionPanel.Controls.Add(_saveButton);
-            var back = Ui.Button("Pilih Mode", 120); back.Height = 28; back.Margin = new Padding(0); actionPanel.Controls.Add(back);
+            var add = Ui.Button("Tambah ke Faktur", 306, Ui.Accent); add.Name = "BtnPurchaseAddLine"; add.Height = 36; add.Margin = new Padding(0, 0, 0, 6); actionPanel.Controls.Add(add);
+            var remove = Ui.Button("Hapus Item Terpilih", 306, Ui.Danger); remove.Name = "BtnPurchaseRemoveLine"; remove.Height = 34; remove.Margin = new Padding(0, 0, 0, 8); actionPanel.Controls.Add(remove);
+            _saveButton = Ui.Button(_purchaseId.HasValue ? "Simpan Perubahan" : "Simpan Stok Masuk", 306, Ui.Success); _saveButton.Name = "BtnPurchaseSave"; _saveButton.Height = 40; _saveButton.Margin = new Padding(0, 0, 0, 4); actionPanel.Controls.Add(_saveButton);
+            var back = Ui.Button("Pilih Mode", 120); back.Name = "BtnPurchaseChooseMode"; back.Height = 28; back.Margin = new Padding(0); actionPanel.Controls.Add(back);
 
             Controls.Add(_entry); Controls.Add(_chooser);
             _medicine.Width = 1; _medicine.Visible = false; Controls.Add(_medicine);
